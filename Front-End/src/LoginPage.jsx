@@ -13,7 +13,7 @@ export default function LoginPage() {
         setError(null); // Clear previous errors
 
         try {
-            const response = await fetch("http://localhost:9090/api/auth/login", {
+            const response = await fetch("http://localhost:8080/api/auth/login", {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -66,7 +66,7 @@ const AdminDashboard = () => {
 
   const handleLogout = async () => {
     try {
-      const response = await fetch("http://localhost:9090/api/auth/logout", {
+      const response = await fetch("http://localhost:8080/api/auth/logout", {
         method: "POST",
         credentials: "include",
       });
@@ -84,7 +84,7 @@ const AdminDashboard = () => {
   // Handlers for each modal action
   const handleAddProductSubmit = async (productData) => {
     try {
-      const response = await fetch("http://localhost:9090/admin/products/add", {
+      const response = await fetch("http://localhost:8080/admin/products/add", {
         method: "POST",
         credentials: "include",
         headers: {
@@ -103,7 +103,7 @@ const AdminDashboard = () => {
   const handleDeleteProductSubmit = async ({ productId }) => {
     try {
       const response = await fetch(
-        "http://localhost:9090/admin/products/delete",
+        "http://localhost:8080/admin/products/delete",
         {
           method: "DELETE",
           credentials: "include",
@@ -121,7 +121,7 @@ const AdminDashboard = () => {
 
   const handleViewUserSubmit = async ({ userId }) => {
     try {
-      const response = await fetch("http://localhost:9090/admin/user/getbyid", {
+      const response = await fetch("http://localhost:8080/admin/user/getbyid", {
         method: "POST",
         credentials: "include",
         headers: {
@@ -151,7 +151,7 @@ const AdminDashboard = () => {
       try {
         console.log("Fetching user details for ID:", data.userId); // Debugging
         const response = await fetch(
-          "http://localhost:9090/admin/user/getbyid",
+          "http://localhost:8080/admin/user/getbyid",
           {
             method: "POST",
             credentials: "include",
@@ -180,7 +180,7 @@ const AdminDashboard = () => {
       try {
         console.log("Updating user details:", data); // Debugging
         const response = await fetch(
-          "http://localhost:9090/admin/user/modify",
+          "http://localhost:8080/admin/user/modify",
           {
             method: "PUT",
             credentials: "include",
@@ -210,7 +210,7 @@ const AdminDashboard = () => {
   const handleMonthlyBusiness = async (data) => {
     try {
       const response = await fetch(
-        `http://localhost:9090/admin/business/monthly?month=${data?.month}&year=${data?.year}`,
+        `http://localhost:8080/admin/business/monthly?month=${data?.month}&year=${data?.year}`,
         {
           method: "GET",
           credentials: "include",
@@ -238,7 +238,7 @@ const AdminDashboard = () => {
   const handleDailyBusiness = async (data) => {
     try {
       const response = await fetch(
-        `http://localhost:9090/admin/business/daily?date=${data?.date}`,
+        `http://localhost:8080/admin/business/daily?date=${data?.date}`,
         {
           method: "GET",
           credentials: "include",
@@ -266,7 +266,7 @@ const AdminDashboard = () => {
   const handleYearlyBusiness = async (data) => {
     try {
       const response = await fetch(
-        `http://localhost:9090/admin/business/yearly?year=${data?.year}`,
+        `http://localhost:8080/admin/business/yearly?year=${data?.year}`,
         {
           method: "GET",
           credentials: "include",
@@ -294,7 +294,7 @@ const AdminDashboard = () => {
   const handleOverallBusiness = async () => {
     try {
       const response = await fetch(
-        `http://localhost:9090/admin/business/overall`,
+        `http://localhost:8080/admin/business/overall`,
         {
           method: "GET",
           credentials: "include",
